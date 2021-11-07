@@ -32,6 +32,21 @@ public class RecipeListResponseDto {
 }
 
 ```
+> 해결: 멤버변수 선언시 초기화를 해주니까 해결이 된다. 원인은 images.add를 하는데 객체가 생성이 되어 있지 않았기 때문이라 추측된다.
+```java
+@Getter
+@AllArgsConstructor
+public class RecipeListResponseDto {
+    private Long recipeId;
+    private String nickname;
+    private String title;
+    private String content;
+    private List<String> images = new ArrayList<>();
+    private LocalDateTime regdate;
+    private int commentCount;
+    private int likeCount;
+    private boolean likeStatus;
+```
 
 ## cascade 옵션 시 delete쿼리 문제
 - 업로드한 이미지들을 수정하기 위해, 먼저 기존 RECIPE_IMAGE테이블에서 특정 Recipe에 해당하는 이미지들을 모두 삭제를 하고 새로운 사진을 INSERT하는 방법을 선택하였다.
